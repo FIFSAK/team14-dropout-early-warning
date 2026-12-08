@@ -14,6 +14,8 @@ Run locally:
     pip install -r requirements.txt
     streamlit run app.py
 
+Live app: https://team14-dropout.streamlit.app (backup: `backup_demo.html`).
+
 Deploy on Streamlit Community Cloud: push this folder to a public GitHub
 repository, then at share.streamlit.io choose "Create app", select the
 repository, branch `main`, main file `app.py`, and deploy.
