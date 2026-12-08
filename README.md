@@ -9,6 +9,10 @@ needs), `code_labels.json` (UCI labels for category codes),
 `models/app_config.json` (form fields, defaults, examples),
 `requirements.txt` (scikit-learn pinned to 1.9.0, the training version).
 
+Notebooks for Weeks 2 to 4 (feature engineering, modelling, ablation and error
+analysis) are in `notebooks/`, with the data and the run order in
+`notebooks/README.md`.
+
 Run locally:
 
     pip install -r requirements.txt
