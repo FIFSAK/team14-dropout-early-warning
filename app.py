@@ -57,12 +57,14 @@ BINARY = {'Daytime/evening attendance': ('evening', 'daytime'),
 
 
 def label_of(field, code):
+    """Return a short display label for a coded field value."""
     text = LABELS.get(field, {}).get(str(int(code)), str(int(code)))
     return text if len(text) <= 60 else text[:58] + '…'
 
 
 @st.cache_resource
 def load_model():
+    """Load the pipeline and prepare the SHAP explainer and field groups."""
     pipe = joblib.load(HERE / 'models' / 't1_best_pipeline.joblib')
     explainer = shap.TreeExplainer(pipe['model'])
     names = pipe['prepare'].get_feature_names_out()
@@ -94,12 +96,14 @@ def start_value(field, preset):
 
 
 def fill_form(preset):
+    """Populate the form fields with values from a preset or defaults."""
     for fields in SECTIONS.values():
         for field in fields:
             st.session_state[field] = start_value(field, preset)
 
 
 def widget(field):
+    """Create the appropriate Streamlit input for a field."""
     title = SHORT.get(field, field)
     if field in NOMINAL:
         return st.selectbox(title, CONFIG['categories'][field],
